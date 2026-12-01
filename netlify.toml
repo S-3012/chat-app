@@ -1,0 +1,13 @@
+# The deployable site is the Vite + React app in /frontend.
+# The Express/Socket.io server in /backend is not built or deployed by Netlify.
+[build]
+  base = "frontend"
+  # Install dependencies first so the Vite CLI is available to the build.
+  # `npm install` (not `npm ci`) because the committed lockfile is slightly out of
+  # sync in nested optional deps (@emnapi/*), which makes `npm ci` refuse to run.
+  command = "npm install --no-audit --no-fund && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 requires Node ^20.19.0 or >=22.12.0
+  NODE_VERSION = "22"
